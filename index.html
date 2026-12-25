@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusEvents — University Event Management</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#0b0f19',
+            bgCard: '#111827',
+            borderSlate: '#1f2937',
+            accentCyan: '#06b6d4',
+            accentSky: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Base styling & smooth scrollbars */
+    html, body {
+      background-color: #0b0f19;
+      color: #f9fafb;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-grid {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-spot {
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(11, 15, 25, 0) 70%);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+    /* Modal animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f19] text-white selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Toast Notification Container (replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: ENTRY / AUTHENTICATION GATEWAY (Split Screen)     -->
+  <!-- ========================================================= -->
+  <div id="auth-view" class="relative min-h-screen flex items-center justify-center glass-grid px-4 py-10 sm:px-6 lg:px-8">
+    <!-- Subtle ambient glow -->
+    <div class="pointer-events-none fixed top-0 left-1/4 w-[600px] h-[600px] glow-spot -translate-x-1/2 -translate-y-1/3"></div>
+    <div class="pointer-events-none fixed bottom-0 right-1/4 w-[500px] h-[500px] glow-spot translate-x-1/3 translate-y-1/3"></div>
+
+    <div class="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Left Hero Section -->
+      <div class="lg:col-span-7 space-y-7 animate-fade-in">
+        <!-- Brand Wordmark -->
+        <div class="inline-flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-400 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+            <svg class="w-6 h-6 text-[#0b0f19]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight text-white leading-none">CampusEvents</h1>
+            <p class="text-xs sm:text-sm font-medium text-sky-400 mt-1">Pundra University of Science and Technology</p>
+          </div>
+        </div>
+
+        <!-- Headline & Subcopy -->
+        <div class="space-y-4">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Discover, organize, and manage every university event in one place.
+          </h2>
+          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
+            Publish events, handle online registrations, manage participants, send event announcements, and track attendance seamlessly across departments and clubs.
+          </p>
+        </div>
+
+        <!-- 5-Feature Highlight Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 pt-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Publish events</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Online registration</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Participant management</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+            </svg>
+            <span>Event announcements</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Attendance tracking</span>
+          </div>
+        </div>
+
+        <!-- Subtle Demo Explorer Link -->
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <button id="demo-explore-btn" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-cyan-300 transition-colors group">
+            <span>Explore Demo Dashboard</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+          <span class="text-xs text-slate-500">Instant access as Organizer with pre-loaded campus events</span>
+        </div>
+      </div>
+
+      <!-- Right Authentication Card -->
+      <div class="lg:col-span-5 animate-fade-in">
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/40">
+          <!-- Interactive Tabs -->
+          <div class="grid grid-cols-3 gap-1 p-1 bg-[#0b0f19] border border-[#1f2937] rounded-xl mb-6" role="tablist">
+            <button type="button" data-auth-tab="login" class="auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-[#1f2937] text-white">
+              Log in
+            </button>
+            <button type="button" data-auth-tab="register" class="auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-400 hover:text-white">
+              Register
+            </button>
+            <button type="button" data-auth-tab="forgot" class="auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-400 hover:text-white">
+              Forgot password
+            </button>
+          </div>
+
+          <!-- Auth Form -->
+          <form id="auth-form" class="space-y-4">
+            <div class="mb-2">
+              <h3 id="auth-heading" class="text-xl font-bold text-white">Sign in to CampusEvents</h3>
+              <p id="auth-subtext" class="text-sm text-slate-400 mt-1">Enter your university ID or email to continue.</p>
+            </div>
+
+            <!-- Register-only: Full Name -->
+            <div id="field-fullname" class="hidden space-y-1.5">
+              <label for="auth-fullname" class="block text-xs font-medium text-slate-300">Full Name</label>
+              <input id="auth-fullname" type="text" placeholder="e.g. Mahmudul Hasan"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" />
+            </div>
+
+            <!-- ID or Email (All tabs) -->
+            <div class="space-y-1.5">
+              <label for="auth-identifier" class="block text-xs font-medium text-slate-300">Student / Organizer ID or Email</label>
+              <input id="auth-identifier" type="text" placeholder="e.g. 221-15-4082 or email@pundrauniversity.edu.bd" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" />
+            </div>
+
+            <!-- Register-only: Department -->
+            <div id="field-department" class="hidden space-y-1.5">
+              <label for="auth-department" class="block text-xs font-medium text-slate-300">Department</label>
+              <select id="auth-department"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+                <option value="CSE">Computer Science & Engineering (CSE)</option>
+                <option value="EEE">Electrical & Electronic Engineering (EEE)</option>
+                <option value="BBA">Business Administration (BBA)</option>
+                <option value="Civil">Civil Engineering</option>
+                <option value="English">Department of English</option>
+                <option value="Law">Department of Law</option>
+              </select>
+            </div>
+
+            <!-- Password (Login & Register) -->
+            <div id="field-password" class="space-y-1.5">
+              <label for="auth-password" class="block text-xs font-medium text-slate-300">Password</label>
+              <input id="auth-password" type="password" placeholder="Enter your password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" />
+            </div>
+
+            <!-- Role Selector (Login & Register) -->
+            <div id="field-role" class="space-y-1.5 pt-1">
+              <span class="block text-xs font-medium text-slate-300">Access Role</span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="relative flex items-center gap-2.5 p-3 rounded-xl bg-[#0b0f19] border border-[#1f2937] cursor-pointer hover:border-cyan-500/50 transition-colors has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/10">
+                  <input type="radio" name="auth-role" value="Organizer" checked class="accent-cyan-500 w-4 h-4" />
+                  <div>
+                    <div class="text-xs font-semibold text-white">Organizer</div>
+                    <div class="text-[11px] text-slate-400">Publish & manage</div>
+                  </div>
+                </label>
+                <label class="relative flex items-center gap-2.5 p-3 rounded-xl bg-[#0b0f19] border border-[#1f2937] cursor-pointer hover:border-cyan-500/50 transition-colors has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/10">
+                  <input type="radio" name="auth-role" value="Student" class="accent-cyan-500 w-4 h-4" />
+                  <div>
+                    <div class="text-xs font-semibold text-white">Student</div>
+                    <div class="text-[11px] text-slate-400">Browse & register</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Primary Submit Button -->
+            <button id="auth-submit-btn" type="submit"
+              class="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-[#0b0f19] font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+              Continue
+            </button>
+          </form>
+
+          <p class="text-[11px] text-slate-500 text-center mt-5">
+            All data is stored locally in your browser for demo persistence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: INTERACTIVE DASHBOARD                             -->
+  <!-- ========================================================= -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col bg-[#0b0f19]">
+    <!-- Persistent Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#1f2937]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-4">
+          <!-- Brand Wordmark -->
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-sky-400 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#0b0f19]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-extrabold text-base tracking-tight text-white">CampusEvents</span>
+              <span class="hidden sm:block text-[11px] text-sky-400 leading-none">Pundra University</span>
+            </div>
+          </div>
+
+          <!-- Right User Controls -->
+          <div class="flex items-center gap-3">
+            <!-- Role Switcher Badge -->
+            <button id="role-toggle-btn" title="Click to switch role between Organizer and Student"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span id="nav-role-badge">Organizer</span>
+            </button>
+
+            <span id="nav-user-name" class="hidden md:inline-block text-sm font-medium text-slate-300">Demo User</span>
+
+            <button id="logout-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-[#1f2937] border border-[#1f2937] text-xs font-semibold text-slate-300 hover:text-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Tab Navigation -->
+        <nav class="flex items-center gap-1 overflow-x-auto pb-0 -mb-px no-scrollbar" aria-label="Dashboard sections">
+          <button data-dash-tab="events" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-cyan-400 text-white transition-colors">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Events</span>
+          </button>
+          <button data-dash-tab="participants" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Participant Management</span>
+          </button>
+          <button data-dash-tab="announcements" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+            </svg>
+            <span>Announcements</span>
+          </button>
+          <button data-dash-tab="attendance" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Attendance Tracking</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- ===================================================== -->
+      <!-- TAB 1: EVENTS (Discover & Publish)                    -->
+      <!-- ===================================================== -->
+      <section id="tab-events" class="space-y-6 animate-fade-in">
+        <!-- Header & Actions -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">University Events</h2>
+            <p class="text-sm text-slate-400 mt-1">Browse upcoming competitions, workshops, seminars, and campus activities.</p>
+          </div>
+          <button id="open-publish-modal-btn" type="button"
+            class="organizer-only inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-[#0b0f19] text-sm font-bold shadow-lg shadow-cyan-500/20 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Publish Event</span>
+          </button>
+        </div>
+
+        <!-- Filter Bar & Search -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-[#111827] border border-[#1f2937] rounded-xl p-3">
+          <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+            <button data-cat="All" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-[#0b0f19]">All</button>
+            <button data-cat="Competition" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#1f2937]">Competition</button>
+            <button data-cat="Workshop" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#1f2937]">Workshop</button>
+            <button data-cat="Seminar" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#1f2937]">Seminar</button>
+            <button data-cat="Cultural" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#1f2937]">Cultural</button>
+            <button data-cat="Sports" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#1f2937]">Sports</button>
+          </div>
+          <div class="relative w-full md:w-72">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="event-search-input" type="text" placeholder="Search events, venues, departments..."
+              class="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <!-- Event Cards Grid -->
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAB 2: PARTICIPANT MANAGEMENT                         -->
+      <!-- ===================================================== -->
+      <section id="tab-participants" class="hidden space-y-6 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Participant Management</h2>
+            <p class="text-sm text-slate-400 mt-1">View, filter, add, and manage student registrations for each event.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <select id="participant-event-select"
+              class="px-3.5 py-2.5 rounded-xl bg-[#111827] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500">
+            </select>
+            <button id="open-add-participant-btn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#0b0f19] text-sm font-bold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+              <span>Add Participant</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Metrics Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Registered</p>
+            <p id="metric-total-reg" class="text-3xl font-extrabold text-white mt-1.5">0</p>
+          </div>
+          <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Checked In</p>
+            <p id="metric-checked-in" class="text-3xl font-extrabold text-cyan-400 mt-1.5">0</p>
+          </div>
+          <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Capacity Remaining</p>
+            <p id="metric-remaining" class="text-3xl font-extrabold text-sky-400 mt-1.5">0</p>
+          </div>
+        </div>
+
+        <!-- Search & Data Table -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-[#1f2937] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="text-sm font-semibold text-white">Registered Roster</h3>
+            <div class="relative w-full sm:w-64">
+              <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input id="participant-search-input" type="text" placeholder="Search name, ID, dept..."
+                class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#0b0f19]/60 border-b border-[#1f2937] text-[11px] uppercase tracking-wider text-slate-400">
+                  <th class="px-4 py-3 font-semibold">Name</th>
+                  <th class="px-4 py-3 font-semibold">Student ID</th>
+                  <th class="px-4 py-3 font-semibold">Department</th>
+                  <th class="px-4 py-3 font-semibold">Email</th>
+                  <th class="px-4 py-3 font-semibold">Reg. Date</th>
+                  <th class="px-4 py-3 font-semibold">Status</th>
+                  <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="participants-table-body" class="divide-y divide-[#1f2937] text-sm">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAB 3: EVENT ANNOUNCEMENTS                            -->
+      <!-- ===================================================== -->
+      <section id="tab-announcements" class="hidden space-y-6 animate-fade-in">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Event Announcements</h2>
+          <p class="text-sm text-slate-400 mt-1">Important updates, schedule changes, and university-wide event notices.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Feed -->
+          <div class="lg:col-span-8 space-y-4" id="announcements-feed">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Post Form (Organizer) -->
+          <div class="lg:col-span-4 bg-[#111827] border border-[#1f2937] rounded-2xl p-5 sticky top-36">
+            <h3 class="text-base font-bold text-white mb-1">Post Announcement</h3>
+            <p class="text-xs text-slate-400 mb-4">Notify participants of updates or deadlines.</p>
+            <form id="announcement-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Title</label>
+                <input id="ann-title" type="text" required placeholder="e.g. Venue Change Notice"
+                  class="w-full px-3 py-2 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Target Event</label>
+                  <select id="ann-event" class="w-full px-2.5 py-2 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-xs text-white focus:outline-none focus:border-cyan-500"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Priority</label>
+                  <select id="ann-priority" class="w-full px-2.5 py-2 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-xs text-white focus:outline-none focus:border-cyan-500">
+                    <option value="Info">Info</option>
+                    <option value="Schedule Update">Schedule Update</option>
+                    <option value="Urgent">Urgent</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Message</label>
+                <textarea id="ann-body" rows="3" required placeholder="Write clear details for students..."
+                  class="w-full px-3 py-2 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 resize-none"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-[#0b0f19] text-sm font-bold transition-all">
+                Publish Notice
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAB 4: ATTENDANCE TRACKING                            -->
+      <!-- ===================================================== -->
+      <section id="tab-attendance" class="hidden space-y-6 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Attendance Tracking</h2>
+            <p class="text-sm text-slate-400 mt-1">Take live roll-call attendance and export verified CSV reports.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <select id="attendance-event-select"
+              class="px-3.5 py-2.5 rounded-xl bg-[#111827] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500">
+            </select>
+            <button id="export-csv-btn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#111827] hover:bg-[#1f2937] border border-cyan-500/40 text-cyan-300 text-sm font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Progress Card -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-3">
+            <div>
+              <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Live Attendance Rate</p>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="att-rate-pct" class="text-3xl sm:text-4xl font-extrabold text-white">0%</span>
+                <span id="att-rate-count" class="text-sm text-slate-400">0 of 0 marked Present</span>
+              </div>
+            </div>
+            <!-- Status Filter Pills -->
+            <div class="flex items-center gap-1.5 bg-[#0b0f19] p-1 rounded-lg border border-[#1f2937]">
+              <button data-att-filter="All" class="att-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-cyan-500 text-[#0b0f19]">All</button>
+              <button data-att-filter="Present" class="att-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white">Present</button>
+              <button data-att-filter="Absent" class="att-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white">Absent</button>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-[#0b0f19] rounded-full overflow-hidden border border-[#1f2937]">
+            <div id="att-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Attendance Checklist Grid -->
+        <div id="attendance-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: PUBLISH NEW EVENT                                  -->
+  <!-- ========================================================= -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#111827] border border-[#1f2937] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-bold text-white">Publish New Event</h3>
+        <button id="close-publish-modal-btn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="publish-event-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Event Title</label>
+          <input id="ev-title" type="text" required placeholder="e.g. Annual Hackathon 2027"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Category</label>
+            <select id="ev-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500">
+              <option value="Competition">Competition</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Seminar">Seminar</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Organizer Department</label>
+            <input id="ev-dept" type="text" required value="CSE Club" placeholder="e.g. CSE Department"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Date</label>
+            <input id="ev-date" type="date" required
+              class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Time</label>
+            <input id="ev-time" type="text" required placeholder="10:00 AM"
+              class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Capacity</label>
+            <input id="ev-capacity" type="number" min="10" max="2000" required value="100"
+              class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Venue</label>
+          <input id="ev-venue" type="text" required placeholder="e.g. Main Auditorium, Building A"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Description</label>
+          <textarea id="ev-desc" rows="3" required placeholder="Briefly describe eligibility, rules, and highlights..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500 resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button id="cancel-publish-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm font-semibold text-slate-300 hover:text-white">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 text-[#0b0f19] text-sm font-bold hover:from-cyan-400 hover:to-sky-300">
+            Publish Event
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ADD PARTICIPANT                                    -->
+  <!-- ========================================================= -->
+  <div id="participant-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#111827] border border-[#1f2937] rounded-2xl w-full max-w-md p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-bold text-white">Add Participant</h3>
+        <button id="close-part-modal-btn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="add-participant-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+          <input id="pt-name" type="text" required placeholder="e.g. Tasnim Rahman"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Student ID</label>
+            <input id="pt-id" type="text" required placeholder="221-15-4102"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Department</label>
+            <select id="pt-dept" class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500">
+              <option value="CSE">CSE</option>
+              <option value="EEE">EEE</option>
+              <option value="BBA">BBA</option>
+              <option value="Civil">Civil</option>
+              <option value="English">English</option>
+              <option value="Law">Law</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+          <input id="pt-email" type="email" required placeholder="student@pundrauniversity.edu.bd"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button id="cancel-part-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm font-semibold text-slate-300 hover:text-white">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-[#0b0f19] text-sm font-bold hover:bg-cyan-400">
+            Save Participant
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'campusevents_pundra_v1';
+
+      // Default realistic seed data for Pundra University
+      const DEFAULT_DATA = {
+        events: [
+          {
+            id: 'ev-1',
+            title: 'Inter-Department Coding Contest 2027',
+            category: 'Competition',
+            date: '2027-01-18',
+            time: '09:30 AM',
+            venue: 'Central Computer Lab 302',
+            dept: 'CSE Department',
+            capacity: 60,
+            description: 'Team-based algorithmic programming contest open to all undergraduate batches.'
+          },
+          {
+            id: 'ev-2',
+            title: 'UI/UX Design Sprint',
+            category: 'Workshop',
+            date: '2027-01-24',
+            time: '02:00 PM',
+            venue: 'Innovation Hub, Building B',
+            dept: 'Software Club',
+            capacity: 45,
+            description: 'Hands-on prototyping session covering wireframing, design systems, and usability testing.'
+          },
+          {
+            id: 'ev-3',
+            title: 'Annual Networking & Cloud Seminar',
+            category: 'Seminar',
+            date: '2027-02-02',
+            time: '11:00 AM',
+            venue: 'Pundra Main Auditorium',
+            dept: 'EEE & CSE Society',
+            capacity: 150,
+            description: 'Industry engineers share practical insights on campus networks, security, and cloud infrastructure.'
+          },
+          {
+            id: 'ev-4',
+            title: 'Inter-Batch Football Championship',
+            category: 'Sports',
+            date: '2027-02-10',
+            time: '03:30 PM',
+            venue: 'University Central Field',
+            dept: 'Sports Committee',
+            capacity: 120,
+            description: 'Annual knockout football tournament featuring teams from all six academic departments.'
+          },
+          {
+            id: 'ev-5',
+            title: 'Robotics & IoT Project Showcase',
+            category: 'Competition',
+            date: '2027-02-19',
+            time: '10:00 AM',
+            venue: 'Engineering Plaza',
+            dept: 'Robotics Club',
+            capacity: 80,
+            description: 'Live exhibition of autonomous rovers, smart campus sensors, and embedded hardware prototypes.'
+          }
+        ],
+        participants: [
+          { id: 'p-1', eventId: 'ev-1', name: 'Nafis Iqbal', studentId: '221-15-4012', dept: 'CSE', email: 'nafis@pundrauniversity.edu.bd', regDate: '2026-12-20', status: 'Checked In', present: true },
+          { id: 'p-2', eventId: 'ev-1', name: 'Farhana Akter', studentId: '221-15-4028', dept: 'CSE', email: 'farhana@pundrauniversity.edu.bd', regDate: '2026-12-21', status: 'Confirmed', present: false },
+          { id: 'p-3', eventId: 'ev-1', name: 'Rashedul Islam', studentId: '222-14-3105', dept: 'EEE', email: 'rashed@pundrauniversity.edu.bd', regDate: '2026-12-22', status: 'Checked In', present: true },
+          { id: 'p-4', eventId: 'ev-1', name: 'Sumaiya Jahan', studentId: '223-15-4209', dept: 'CSE', email: 'sumaiya@pundrauniversity.edu.bd', regDate: '2026-12-23', status: 'Waitlisted', present: false },
+          { id: 'p-5', eventId: 'ev-2', name: 'Tanvir Ahmed', studentId: '221-11-1044', dept: 'BBA', email: 'tanvir@pundrauniversity.edu.bd', regDate: '2026-12-21', status: 'Checked In', present: true },
+          { id: 'p-6', eventId: 'ev-2', name: 'Mehedi Hasan', studentId: '222-15-4091', dept: 'CSE', email: 'mehedi@pundrauniversity.edu.bd', regDate: '2026-12-22', status: 'Confirmed', present: false },
+          { id: 'p-7', eventId: 'ev-3', name: 'Sadia Afrin', studentId: '221-14-3018', dept: 'EEE', email: 'sadia@pundrauniversity.edu.bd', regDate: '2026-12-24', status: 'Confirmed', present: false },
+          { id: 'p-8', eventId: 'ev-4', name: 'Ariful Islam', studentId: '220-16-2055', dept: 'Civil', email: 'ariful@pundrauniversity.edu.bd', regDate: '2026-12-24', status: 'Checked In', present: true }
+        ],
+        announcements: [
+          {
+            id: 'a-1',
+            eventId: 'ev-1',
+            eventTitle: 'Inter-Department Coding Contest 2027',
+            priority: 'Urgent',
+            title: 'Mock Contest Credentials Published',
+            body: 'All confirmed team leaders should check their university email for practice judge login credentials before January 15.',
+            author: 'CSE Contest Committee',
+            timestamp: 'Dec 25, 2026 • 06:30 PM'
+          },
+          {
+            id: 'a-2',
+            eventId: 'ev-2',
+            eventTitle: 'UI/UX Design Sprint',
+            priority: 'Schedule Update',
+            title: 'Room Shifted to Innovation Hub',
+            body: 'Due to high registration turnout, the design sprint will take place at Innovation Hub (Building B, 2nd Floor) instead of Lab 104.',
+            author: 'Software Club',
+            timestamp: 'Dec 24, 2026 • 02:15 PM'
+          },
+          {
+            id: 'a-3',
+            eventId: 'all',
+            eventTitle: 'All Events',
+            priority: 'Info',
+            title: 'Spring 2027 Event Calendar Open',
+            body: 'Department clubs can now submit proposals for February and March workshops directly through the Publish Event panel.',
+            author: 'Office of Student Affairs',
+            timestamp: 'Dec 22, 2026 • 10:00 AM'
+          }
+        ],
+        userRegisteredEventIds: ['ev-1']
+      };
+
+      // State
+      let db = loadData();
+      let currentUser = loadSession();
+      let activeAuthTab = 'login';
+      let activeCategory = 'All';
+      let activeAttFilter = 'All';
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) { /* fallback */ }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (e) { /* ignore quota issues */ }
+      }
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem('campusevents_session');
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveSession(user) {
+        currentUser = user;
+        if (user) {
+          localStorage.setItem('campusevents_session', JSON.stringify(user));
+        } else {
+          localStorage.removeItem('campusevents_session');
+        }
+      }
+
+      // Toast helper (NO alert())
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const borderClass = type === 'success' ? 'border-cyan-500/50 text-cyan-200' : type === 'error' ? 'border-rose-500/50 text-rose-200' : 'border-[#1f2937] text-slate-200';
+        el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#111827] border ${borderClass} shadow-xl text-sm animate-fade-in`;
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-cyan-400' : type === 'error' ? 'bg-rose-400' : 'bg-sky-400'} shrink-0"></span><span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // =========================================================
+      // AUTH VIEW LOGIC
+      // =========================================================
+      const authView = document.getElementById('auth-view');
+      const dashView = document.getElementById('dashboard-view');
+
+      document.querySelectorAll('.auth-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAuthTab = btn.dataset.authTab;
+          document.querySelectorAll('.auth-tab-btn').forEach(b => {
+            b.className = 'auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-400 hover:text-white';
+          });
+          btn.className = 'auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-[#1f2937] text-white';
+
+          const heading = document.getElementById('auth-heading');
+          const subtext = document.getElementById('auth-subtext');
+          const fName = document.getElementById('field-fullname');
+          const fDept = document.getElementById('field-department');
+          const fPass = document.getElementById('field-password');
+          const fRole = document.getElementById('field-role');
+          const submitBtn = document.getElementById('auth-submit-btn');
+
+          if (activeAuthTab === 'login') {
+            heading.textContent = 'Sign in to CampusEvents';
+            subtext.textContent = 'Enter your university ID or email to continue.';
+            fName.classList.add('hidden');
+            fDept.classList.add('hidden');
+            fPass.classList.remove('hidden');
+            fRole.classList.remove('hidden');
+            submitBtn.textContent = 'Continue';
+          } else if (activeAuthTab === 'register') {
+            heading.textContent = 'Create your campus account';
+            subtext.textContent = 'Register to discover events or manage club activities.';
+            fName.classList.remove('hidden');
+            fDept.classList.remove('hidden');
+            fPass.classList.remove('hidden');
+            fRole.classList.remove('hidden');
+            submitBtn.textContent = 'Create Account';
+          } else {
+            heading.textContent = 'Reset your password';
+            subtext.textContent = 'We will send a recovery link to your university email.';
+            fName.classList.add('hidden');
+            fDept.classList.add('hidden');
+            fPass.classList.add('hidden');
+            fRole.classList.add('hidden');
+            submitBtn.textContent = 'Send Reset Link';
+          }
+        });
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const identifier = document.getElementById('auth-identifier').value.trim();
+        if (activeAuthTab === 'forgot') {
+          showToast(`Recovery link sent to ${identifier}`, 'success');
+          return;
+        }
+        const roleInput = document.querySelector('input[name="auth-role"]:checked');
+        const role = roleInput ? roleInput.value : 'Organizer';
+        const fullName = document.getElementById('auth-fullname').value.trim();
+        const dept = document.getElementById('auth-department').value;
+
+        saveSession({
+          name: fullName || (identifier.includes('@') ? identifier.split('@')[0] : identifier),
+          identifier,
+          dept: dept || 'CSE',
+          role
+        });
+        enterDashboard();
+        showToast(`Signed in as ${currentUser.name} (${currentUser.role})`, 'success');
+      });
+
+      document.getElementById('demo-explore-btn').addEventListener('click', () => {
+        saveSession({
+          name: 'Mahmudul Hasan',
+          identifier: '221-15-4082',
+          dept: 'CSE',
+          role: 'Organizer'
+        });
+        enterDashboard();
+        showToast('Loaded Demo Dashboard with live sample data', 'success');
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        saveSession(null);
+        dashView.classList.add('hidden');
+        authView.classList.remove('hidden');
+        showToast('You have been logged out');
+      });
+
+      document.getElementById('role-toggle-btn').addEventListener('click', () => {
+        if (!currentUser) return;
+        currentUser.role = currentUser.role === 'Organizer' ? 'Student' : 'Organizer';
+        saveSession(currentUser);
+        updateRoleUI();
+        renderEvents();
+        showToast(`Switched view to ${currentUser.role} mode`, 'info');
+      });
+
+      function enterDashboard() {
+        authView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        document.getElementById('nav-user-name').textContent = currentUser.name;
+        updateRoleUI();
+        populateEventDropdowns();
+        renderEvents();
+        renderParticipants();
+        renderAnnouncements();
+        renderAttendance();
+      }
+
+      function updateRoleUI() {
+        const badge = document.getElementById('nav-role-badge');
+        badge.textContent = currentUser.role;
+        const isOrg = currentUser.role === 'Organizer';
+        document.querySelectorAll('.organizer-only').forEach(el => {
+          el.classList.toggle('hidden', !isOrg);
+        });
+      }
+
+      // =========================================================
+      // DASHBOARD TABS
+      // =========================================================
+      document.querySelectorAll('.dash-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.dashTab;
+          document.querySelectorAll('.dash-tab-btn').forEach(b => {
+            b.classList.remove('border-cyan-400', 'text-white');
+            b.classList.add('border-transparent', 'text-slate-400');
+            const svg = b.querySelector('svg');
+            if (svg) svg.classList.remove('text-cyan-400');
+          });
+          btn.classList.add('border-cyan-400', 'text-white');
+          btn.classList.remove('border-transparent', 'text-slate-400');
+          const activeSvg = btn.querySelector('svg');
+          if (activeSvg) activeSvg.classList.add('text-cyan-400');
+
+          ['events', 'participants', 'announcements', 'attendance'].forEach(id => {
+            document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+          });
+        });
+      });
+
+      function populateEventDropdowns() {
+        const pSel = document.getElementById('participant-event-select');
+        const aSel = document.getElementById('attendance-event-select');
+        const annSel = document.getElementById('ann-event');
+        const prevP = pSel.value;
+        const prevA = aSel.value;
+
+        const opts = db.events.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.title)}</option>`).join('');
+        pSel.innerHTML = opts;
+        aSel.innerHTML = opts;
+        annSel.innerHTML = `<option value="all">All Events</option>` + opts;
+
+        if (prevP && db.events.some(e => e.id === prevP)) pSel.value = prevP;
+        if (prevA && db.events.some(e => e.id === prevA)) aSel.value = prevA;
+      }
+
+      // =========================================================
+      // TAB 1: EVENTS
+      // =========================================================
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            b.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#1f2937]';
+          });
+          btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-[#0b0f19]';
+          renderEvents();
+        });
+      });
+
+      document.getElementById('event-search-input').addEventListener('input', renderEvents);
+
+      function renderEvents() {
+        const query = document.getElementById('event-search-input').value.toLowerCase().trim();
+        const grid = document.getElementById('events-grid');
+        const filtered = db.events.filter(ev => {
+          const matchCat = activeCategory === 'All' || ev.category === activeCategory;
+          const matchQuery = !query || ev.title.toLowerCase().includes(query) || ev.venue.toLowerCase().includes(query) || ev.dept.toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full bg-[#111827] border border-[#1f2937] rounded-2xl p-10 text-center text-slate-400 text-sm">No matching events found.</div>`;
+          return;
+        }
+
+        const isStudent = currentUser && currentUser.role === 'Student';
+
+        grid.innerHTML = filtered.map(ev => {
+          const count = db.participants.filter(p => p.eventId === ev.id).length;
+          const pct = Math.min(100, Math.round((count / ev.capacity) * 100));
+          const isRegistered = db.userRegisteredEventIds.includes(ev.id);
+
+          return `
+            <article class="bg-[#111827] border border-[#1f2937] hover:border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between transition-all">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-[11px] font-semibold">
+                    ${escapeHtml(ev.category)}
+                  </span>
+                  <span class="text-[11px] font-medium text-slate-400">${escapeHtml(ev.dept)}</span>
+                </div>
+                <h3 class="text-base font-bold text-white leading-snug mb-2">${escapeHtml(ev.title)}</h3>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">${escapeHtml(ev.description)}</p>
+                <div class="space-y-1.5 text-xs text-slate-300 mb-4">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>${escapeHtml(ev.date)} • ${escapeHtml(ev.time)}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>${escapeHtml(ev.venue)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[#1f2937] space-y-3">
+                <div>
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="text-slate-400">Registrations</span>
+                    <span class="font-semibold text-white">${count} / ${ev.capacity}</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-[#0b0f19] rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-500 to-sky-400 rounded-full" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+
+                ${isStudent ? `
+                  <button type="button" data-reg-id="${escapeHtml(ev.id)}"
+                    class="toggle-reg-btn w-full py-2 px-3 rounded-xl text-xs font-bold transition-colors ${isRegistered
+                      ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25'
+                      : 'bg-cyan-500 text-[#0b0f19] hover:bg-cyan-400'}">
+                    ${isRegistered ? 'Registered' : 'Register Now'}
+                  </button>
+                ` : `
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Open
+                    </span>
+                    <button type="button" data-manage-id="${escapeHtml(ev.id)}" class="manage-ev-btn text-sky-400 hover:text-cyan-300 font-semibold">
+                      Manage Roster →
+                    </button>
+                  </div>
+                `}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind Student Register toggles
+        document.querySelectorAll('.toggle-reg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const evId = btn.dataset.regId;
+            const idx = db.userRegisteredEventIds.indexOf(evId);
+            if (idx > -1) {
+              db.userRegisteredEventIds.splice(idx, 1);
+              showToast('Registration cancelled', 'info');
+            } else {
+              db.userRegisteredEventIds.push(evId);
+              // Also ensure user appears in participant roster
+              const exists = db.participants.some(p => p.eventId === evId && p.studentId === currentUser.identifier);
+              if (!exists) {
+                db.participants.push({
+                  id: 'p-' + Date.now(),
+                  eventId: evId,
+                  name: currentUser.name,
+                  studentId: currentUser.identifier,
+                  dept: currentUser.dept || 'CSE',
+                  email: `${currentUser.identifier}@pundrauniversity.edu.bd`,
+                  regDate: new Date().toISOString().slice(0, 10),
+                  status: 'Confirmed',
+                  present: false
+                });
+              }
+              showToast('Successfully registered for event!', 'success');
+            }
+            saveData();
+            renderEvents();
+            renderParticipants();
+            renderAttendance();
+          });
+        });
+
+        // Bind Organizer quick jump to roster
+        document.querySelectorAll('.manage-ev-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('participant-event-select').value = btn.dataset.manageId;
+            document.querySelector('[data-dash-tab="participants"]').click();
+            renderParticipants();
+          });
+        });
+      }
+
+      // Publish Event Modal
+      const pubModal = document.getElementById('publish-modal');
+      document.getElementById('open-publish-modal-btn').addEventListener('click', () => pubModal.classList.remove('hidden'));
+      document.getElementById('close-publish-modal-btn').addEventListener('click', () => pubModal.classList.add('hidden'));
+      document.getElementById('cancel-publish-btn').addEventListener('click', () => pubModal.classList.add('hidden'));
+
+      document.getElementById('publish-event-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newEvent = {
+          id: 'ev-' + Date.now(),
+          title: document.getElementById('ev-title').value.trim(),
+          category: document.getElementById('ev-category').value,
+          dept: document.getElementById('ev-dept').value.trim(),
+          date: document.getElementById('ev-date').value,
+          time: document.getElementById('ev-time').value.trim(),
+          capacity: parseInt(document.getElementById('ev-capacity').value, 10) || 100,
+          venue: document.getElementById('ev-venue').value.trim(),
+          description: document.getElementById('ev-desc').value.trim()
+        };
+        db.events.unshift(newEvent);
+        saveData();
+        populateEventDropdowns();
+        renderEvents();
+        e.target.reset();
+        pubModal.classList.add('hidden');
+        showToast(`Published "${newEvent.title}"`, 'success');
+      });
+
+      // =========================================================
+      // TAB 2: PARTICIPANT MANAGEMENT
+      // =========================================================
+      document.getElementById('participant-event-select').addEventListener('change', renderParticipants);
+      document.getElementById('participant-search-input').addEventListener('input', renderParticipants);
+
+      function renderParticipants() {
+        const eventId = document.getElementById('participant-event-select').value;
+        const query = document.getElementById('participant-search-input').value.toLowerCase().trim();
+        const ev = db.events.find(e => e.id === eventId);
+        const allForEvent = db.participants.filter(p => p.eventId === eventId);
+        const checkedInCount = allForEvent.filter(p => p.status === 'Checked In').length;
+        const remaining = ev ? Math.max(0, ev.capacity - allForEvent.length) : 0;
+
+        document.getElementById('metric-total-reg').textContent = allForEvent.length;
+        document.getElementById('metric-checked-in').textContent = checkedInCount;
+        document.getElementById('metric-remaining').textContent = remaining;
+
+        const filtered = allForEvent.filter(p =>
+          !query || p.name.toLowerCase().includes(query) || p.studentId.toLowerCase().includes(query) || p.dept.toLowerCase().includes(query)
+        );
+
+        const tbody = document.getElementById('participants-table-body');
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400 text-sm">No participants found for this event.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(p => `
+          <tr class="hover:bg-[#0b0f19]/40 transition-colors">
+            <td class="px-4 py-3 font-medium text-white whitespace-nowrap">${escapeHtml(p.name)}</td>
+            <td class="px-4 py-3 text-slate-300 whitespace-nowrap font-mono text-xs">${escapeHtml(p.studentId)}</td>
+            <td class="px-4 py-3 text-slate-300 whitespace-nowrap">${escapeHtml(p.dept)}</td>
+            <td class="px-4 py-3 text-slate-400 whitespace-nowrap text-xs">${escapeHtml(p.email)}</td>
+            <td class="px-4 py-3 text-slate-400 whitespace-nowrap text-xs">${escapeHtml(p.regDate)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <select data-pid="${escapeHtml(p.id)}" class="status-change-sel px-2.5 py-1 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-xs font-semibold ${p.status === 'Checked In' ? 'text-cyan-300' : p.status === 'Waitlisted' ? 'text-amber-300' : 'text-slate-200'} focus:outline-none focus:border-cyan-500">
+                <option value="Confirmed" ${p.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="Checked In" ${p.status === 'Checked In' ? 'selected' : ''}>Checked In</option>
+                <option value="Waitlisted" ${p.status === 'Waitlisted' ? 'selected' : ''}>Waitlisted</option>
+              </select>
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button type="button" data-del-pid="${escapeHtml(p.id)}" class="del-part-btn text-xs font-semibold text-rose-400 hover:text-rose-300">Remove</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.status-change-sel').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const p = db.participants.find(item => item.id === sel.dataset.pid);
+            if (p) {
+              p.status = sel.value;
+              p.present = (sel.value === 'Checked In');
+              saveData();
+              renderParticipants();
+              renderAttendance();
+              showToast(`Updated ${p.name} to ${p.status}`, 'success');
+            }
+          });
+        });
+
+        document.querySelectorAll('.del-part-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            db.participants = db.participants.filter(item => item.id !== btn.dataset.delPid);
+            saveData();
+            renderParticipants();
+            renderEvents();
+            renderAttendance();
+            showToast('Participant removed', 'info');
+          });
+        });
+      }
+
+      // Add Participant Modal
+      const partModal = document.getElementById('participant-modal');
+      document.getElementById('open-add-participant-btn').addEventListener('click', () => partModal.classList.remove('hidden'));
+      document.getElementById('close-part-modal-btn').addEventListener('click', () => partModal.classList.add('hidden'));
+      document.getElementById('cancel-part-btn').addEventListener('click', () => partModal.classList.add('hidden'));
+
+      document.getElementById('add-participant-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const eventId = document.getElementById('participant-event-select').value;
+        const newP = {
+          id: 'p-' + Date.now(),
+          eventId,
+          name: document.getElementById('pt-name').value.trim(),
+          studentId: document.getElementById('pt-id').value.trim(),
+          dept: document.getElementById('pt-dept').value,
+          email: document.getElementById('pt-email').value.trim(),
+          regDate: new Date().toISOString().slice(0, 10),
+          status: 'Confirmed',
+          present: false
+        };
+        db.participants.unshift(newP);
+        saveData();
+        renderParticipants();
+        renderEvents();
+        renderAttendance();
+        e.target.reset();
+        partModal.classList.add('hidden');
+        showToast(`Added ${newP.name} to event roster`, 'success');
+      });
+
+      // =========================================================
+      // TAB 3: EVENT ANNOUNCEMENTS
+      // =========================================================
+      function renderAnnouncements() {
+        const feed = document.getElementById('announcements-feed');
+        if (db.announcements.length === 0) {
+          feed.innerHTML = `<div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-8 text-center text-slate-400 text-sm">No announcements posted yet.</div>`;
+          return;
+        }
+        feed.innerHTML = db.announcements.map(a => {
+          const badgeClass = a.priority === 'Urgent'
+            ? 'bg-rose-500/15 border-rose-500/35 text-rose-300'
+            : a.priority === 'Schedule Update'
+              ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+              : 'bg-cyan-500/15 border-cyan-500/35 text-cyan-300';
+          return `
+            <article class="bg-[#111827] border border-[#1f2937] rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md border text-[11px] font-semibold ${badgeClass}">${escapeHtml(a.priority)}</span>
+                  <span class="text-xs font-medium text-sky-400">${escapeHtml(a.eventTitle)}</span>
+                </div>
+                <span class="text-[11px] text-slate-500">${escapeHtml(a.timestamp)}</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-1.5">${escapeHtml(a.title)}</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-3">${escapeHtml(a.body)}</p>
+              <div class="text-xs text-slate-500">Posted by <span class="text-slate-300 font-medium">${escapeHtml(a.author)}</span></div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('announcement-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const eventId = document.getElementById('ann-event').value;
+        const ev = db.events.find(item => item.id === eventId);
+        const now = new Date();
+        const newAnn = {
+          id: 'a-' + Date.now(),
+          eventId,
+          eventTitle: ev ? ev.title : 'All Events',
+          priority: document.getElementById('ann-priority').value,
+          title: document.getElementById('ann-title').value.trim(),
+          body: document.getElementById('ann-body').value.trim(),
+          author: currentUser ? currentUser.name : 'Organizer',
+          timestamp: now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+        };
+        db.announcements.unshift(newAnn);
+        saveData();
+        renderAnnouncements();
+        e.target.reset();
+        showToast('Announcement published', 'success');
+      });
+
+      // =========================================================
+      // TAB 4: ATTENDANCE TRACKING
+      // =========================================================
+      document.getElementById('attendance-event-select').addEventListener('change', renderAttendance);
+
+      document.querySelectorAll('.att-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAttFilter = btn.dataset.attFilter;
+          document.querySelectorAll('.att-filter-btn').forEach(b => {
+            b.className = 'att-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white';
+          });
+          btn.className = 'att-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-cyan-500 text-[#0b0f19]';
+          renderAttendance();
+        });
+      });
+
+      function renderAttendance() {
+        const eventId = document.getElementById('attendance-event-select').value;
+        const all = db.participants.filter(p => p.eventId === eventId);
+        const presentCount = all.filter(p => p.present).length;
+        const pct = all.length > 0 ? Math.round((presentCount / all.length) * 100) : 0;
+
+        document.getElementById('att-rate-pct').textContent = `${pct}%`;
+        document.getElementById('att-rate-count').textContent = `${presentCount} of ${all.length} marked Present`;
+        document.getElementById('att-progress-bar').style.width = `${pct}%`;
+
+        const filtered = all.filter(p => {
+          if (activeAttFilter === 'Present') return p.present;
+          if (activeAttFilter === 'Absent') return !p.present;
+          return true;
+        });
+
+        const list = document.getElementById('attendance-list');
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="col-span-full bg-[#111827] border border-[#1f2937] rounded-2xl p-8 text-center text-slate-400 text-sm">No participants match this filter.</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(p => `
+          <div class="bg-[#111827] border ${p.present ? 'border-cyan-500/40' : 'border-[#1f2937]'} rounded-xl p-4 flex items-center justify-between gap-3 transition-colors">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white truncate">${escapeHtml(p.name)}</div>
+              <div class="text-xs text-slate-400 font-mono">${escapeHtml(p.studentId)} • ${escapeHtml(p.dept)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-att-pid="${escapeHtml(p.id)}" data-att-val="true"
+                class="att-toggle-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${p.present ? 'bg-cyan-500 text-[#0b0f19]' : 'bg-[#0b0f19] border border-[#1f2937] text-slate-400 hover:text-white'}">
+                Present
+              </button>
+              <button type="button" data-att-pid="${escapeHtml(p.id)}" data-att-val="false"
+                class="att-toggle-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${!p.present ? 'bg-rose-500/20 border border-rose-500/40 text-rose-300' : 'bg-[#0b0f19] border border-[#1f2937] text-slate-400 hover:text-white'}">
+                Absent
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.att-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = db.participants.find(item => item.id === btn.dataset.attPid);
+            if (!p) return;
+            p.present = btn.dataset.attVal === 'true';
+            p.status = p.present ? 'Checked In' : 'Confirmed';
+            saveData();
+            renderAttendance();
+            renderParticipants();
+          });
+        });
+      }
+
+      // Export CSV
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const eventId = document.getElementById('attendance-event-select').value;
+        const ev = db.events.find(e => e.id === eventId);
+        const rows = db.participants.filter(p => p.eventId === eventId);
+        if (rows.length === 0) {
+          showToast('No participants to export', 'error');
+          return;
+        }
+        const header = ['Event', 'Name', 'Student ID', 'Department', 'Email', 'Status', 'Attendance'];
+        const csvLines = [header.join(',')];
+        rows.forEach(p => {
+          const line = [
+            ev ? ev.title : '',
+            p.name,
+            p.studentId,
+            p.dept,
+            p.email,
+            p.status,
+            p.present ? 'Present' : 'Absent'
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+          csvLines.push(line);
+        });
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${(ev ? ev.title : 'attendance').replace(/[^a-z0-9]+/gi, '_').toLowerCase()}_attendance.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Attendance CSV downloaded', 'success');
+      });
+
+      // Boot app if session exists
+      if (currentUser) {
+        enterDashboard();
+      }
+    })();
+  </script>
+</body>
+</html>
